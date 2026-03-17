@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>PHP/JS CRUD Project</h1>
+    </header>
+    <main>
+      <div class="content">
+        <h3>Users</h3>
+        <table>
+          <tbody class="user-list" id="user-list">
+            <!-- User rows will be dynamically inserted here -->
+          </tbody>
+        </table>
+      </div>
+      <div class="content">
+        <h3 id="create-title">Create User</h3>
+        <h3 id="edit-title">Edit User</h3>
+        <form>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" />
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" />
+          </div>
+          <div class="content-buttons">
+            <button
+              class="content-button black"
+              type="submit"
+              id="create-button"
+            >
+              Create
+            </button>
+            <button
+              class="content-button black"
+              type="submit"
+              id="update-button"
+            >
+              Update
+            </button>
+            <button class="content-button" type="submit" id="cancel-button">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script type="module" src="src/app.js" defer></script>
+  </body>
+</html>
