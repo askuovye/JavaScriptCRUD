@@ -15,7 +15,7 @@ export async function getUsers(onEdit, onDelete) {
       ? data
       : (data.users ?? Object.values(data));
     if (typeof onEdit === "function" && typeof onDelete === "function") {
-      onEdit(users); // should not be needed, kept for compatibility
+      onEdit(users);
     }
     return users;
   } catch (error) {
