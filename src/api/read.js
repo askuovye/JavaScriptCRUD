@@ -1,24 +1,19 @@
+import axios from "https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/esm/axios.min.js";
+
 const BASE_URL = "http://localhost:8000/api/users";
 
-export async function getUsers(onEdit, onDelete) {
+export async function getUsers() {
   try {
-    const response = await fetch(BASE_URL);
-
-    if (!response.ok) {
-      const error = await response.json();
-      console.error("Error fetching users:", error);
-      return;
-    }
-
-    const data = await response.json();
+    const response = await axios.get(BASE_URL);
+    const data = response.data;
     const users = Array.isArray(data)
       ? data
       : (data.users ?? Object.values(data));
-    if (typeof onEdit === "function" && typeof onDelete === "function") {
-      onEdit(users);
-    }
     return users;
   } catch (error) {
-    console.error("Network error:", error.message);
+    console.error(
+      "Error fetching users:",
+      error.response?.data || error.message,
+    );
   }
 }
